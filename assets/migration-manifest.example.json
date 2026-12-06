@@ -1,0 +1,42 @@
+{
+  "source_platform": "odoo-17",
+  "target_platform": "netsuite",
+  "status": "ready",
+  "mappings": [
+    {
+      "source_id": "res.partner.id",
+      "target_field": "entity.internalId",
+      "rule": "direct with external id map"
+    },
+    {
+      "source_id": "res.partner.vat",
+      "target_field": "entity.vatRegNumber",
+      "rule": "normalize uppercase, strip spaces"
+    },
+    {
+      "source_id": "legacy.free_text_note",
+      "target_field": "",
+      "skip_reason": "no equivalent structured field; retained in source archive"
+    }
+  ],
+  "reconciliation": {
+    "source_count": 1200,
+    "target_count": 1200,
+    "difference_explanation": ""
+  },
+  "currency": {
+    "scope": "company-isolated",
+    "reporting_currency": "CNY",
+    "fx_date": "2026-12-01",
+    "fx_source": "source system closing rate"
+  },
+  "cutover": {
+    "phases": ["shadow", "canary", "full"],
+    "rollback": "restore snapshot + switch back to source"
+  },
+  "verifications": {
+    "structure": {"evidence": "schema diff PASS", "environment": "staging"},
+    "readback": {"evidence": "1200/1200 records match", "environment": "staging"},
+    "real_environment": {"evidence": "business path PASS", "environment": "staging"}
+  }
+}

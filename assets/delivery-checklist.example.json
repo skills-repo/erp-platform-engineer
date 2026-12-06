@@ -1,0 +1,18 @@
+{
+  "status": "ready",
+  "change_summary": "从 Odoo 迁移客户主数据到 NetSuite，含字段映射与幂等键",
+  "mapping": {
+    "artifact": "assets/migration-manifest.example.json",
+    "scope": "res.partner -> entity"
+  },
+  "rollback_plan": {
+    "steps": "切回源系统 + 撤销本批次增量 + 恢复快照；回滚脚本已预演",
+    "snapshot_id": "snap-20261201-001"
+  },
+  "known_unknowns": "历史备注字段无目标结构字段，保留在源归档；附件暂不迁移",
+  "verifications": {
+    "structure": {"evidence": "schema diff PASS", "environment": "staging"},
+    "readback": {"evidence": "1200/1200 records match", "environment": "staging"},
+    "real_environment": {"evidence": "business path PASS on fixed dataset", "environment": "staging"}
+  }
+}
